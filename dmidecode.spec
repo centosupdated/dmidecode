@@ -18,18 +18,13 @@ dmidecode decodes the DMI data present in x86 and IA64 BIOS's.
 
 %build
 rm -rf $RPM_BUILD_ROOT
-
 mkdir -p %{buildroot}/usr/sbin
-mkdir -p %{buildroot}/usr/man
-
 cd dmidecode-2.5
 make
 cd ..
 
 %install
-mkdir -p %{buildroot}/usr/share/man/man{1,8}
-
-cd ../dmidecode-2.5
+cd dmidecode-2.5
 install dmidecode %{buildroot}/usr/sbin
 install vpddecode %{buildroot}/usr/sbin
 %ifarch %{ix86}

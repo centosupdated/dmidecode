@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data.
 Name:           dmidecode
-Version:        2.5
-Release: 	%(R="$Revision: 1.9 $"; RR="${R##: }"; echo ${RR%%?})
+Version:        2.6
+Release: 	%(R="$Revision: 1.10 $"; RR="${R##: }"; echo ${RR%%?})
 Epoch:		1
 Group:          System Environment/Base
 License:        GPL
@@ -49,6 +49,9 @@ chmod -R a-s %{buildroot}
 %post
 
 %changelog
+* Wed Mar  2 2005 Dave Jones <davej@redhat.com>
+- Update to upstream 2.6
+
 * Tue Mar  1 2005 Dave Jones <davej@redhat.com>
 - Rebuild for gcc4
 

@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data.
 Name:           dmidecode
 Version:        2.5
-Release: 	%(R="$Revision: 1.1 $"; RR="${R##: }"; echo ${RR%%?})
+Release: 	%(R="$Rev: 1.4 $"; RR="${R##: }"; echo ${RR%%?})
 Serial:         1
 Group:          System Environment/Base
 License:        GPL

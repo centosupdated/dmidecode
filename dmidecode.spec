@@ -49,6 +49,9 @@ chmod -R a-s %{buildroot}
 %post
 
 %changelog
+* Tue Jan 11 2005 Dave Jones <davej@redhat.com>
+- Add missing Obsoletes: kernel-utils
+
 * Mon Jan 10 2005 Dave Jones <davej@redhat.com>
 - Update to upstream 2.5 release.
 

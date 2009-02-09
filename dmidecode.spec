@@ -1,6 +1,6 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
-Version:        2.9
+Version:        2.10
 Release: %(R="$Revision: 0.0 $"; RR="${R##: }"; echo ${RR%%?})%{?dist}
 Epoch:		1
 Group:          System Environment/Base
@@ -48,8 +48,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man8/*
 
 %changelog
+* Mon Feb 09 2009 Prarit Bhargava <prarit@redhat.com> 1:2.10
+- rebuild with version 2.10
+
 * Wed Jan 28 2009 Prarit Bhargava <prarit@redhat.com> 1:2.9-1.32
 - fix Summary field (BZ 225698)
+
 * Wed Jul 16 2008 Tom "spot" Callaway <tcallawa@redhat.com> 1:2.9-1.30
 - fix license tag
 

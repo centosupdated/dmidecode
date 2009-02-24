@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        2.10
-Release: %(R="$Revision: 0.0 $"; RR="${R##: }"; echo ${RR%%?})%{?dist}
+Release: %(R="$Revision: 1.34 $"; RR="${R##: }"; echo ${RR%%?})%{?dist}.1
 Epoch:		1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -48,6 +48,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man8/*
 
 %changelog
+* Tue Feb 24 2009 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:2.10-1.34.1
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_11_Mass_Rebuild
+
 * Mon Feb 09 2009 Prarit Bhargava <prarit@redhat.com> 1:2.10
 - rebuild with version 2.10
 

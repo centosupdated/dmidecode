@@ -1,17 +1,11 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
-Version:        2.10
-Release:        2%{?dist}
+Version:        2.11
+Release:        1%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
 Source0:        %{name}-%{version}.tar.bz2
-Patch0:         dmidecode-add-hewlett-packard-to-dmioem.patch
-Patch1:         dmidecode-recognize-more-memory.patch
-Patch2:         dmidecode-add-socket-lga1366.patch
-Patch3:         dmidecode-warn-on-unsupported-smbios-version.patch
-Patch4:         dmidecode-smbios-2.6.1-updates.patch
-Patch5:         dmidecode-makefile-fix.patch
 URL:            http://www.nongnu.org/dmidecode/
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
@@ -30,12 +24,6 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -59,13 +47,17 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
-* Mon Nov 08 2010 Prarit Bhargava <prarit@redhat.com> - 1:2.1.0-3
+* Wed Jan 19 2011 Anton Arapov <anton@redhat.com> - 1:2.11-1
+- Update to upstream 2.11 release. (#623047)
+- Fix the changelog's NVR.
+
+* Mon Nov 08 2010 Prarit Bhargava <prarit@redhat.com> - 1:2.10-3
 - updated kernel.spec for review [BZ 225698]
 
-* Fri Oct 15 2010 Anton Arapov <aarapov@redhat.com> - 1:2.1.0-2
+* Fri Oct 15 2010 Anton Arapov <aarapov@redhat.com> - 1:2.10-2
 - Does not build with gnu make v3.82+ (#631407)
 
-* Fri Dec 18 2009 Prarit Bhargava <prarit@redhat.com> - 1:2.1.0-1.40
+* Fri Dec 18 2009 Prarit Bhargava <prarit@redhat.com> - 1:2.10-1.40
 - Fix rpmlint errors in specfile
 
 * Fri Aug 28 2009 Jarod Wilson <jarod@redhat.com> - 1:2.10-1.39

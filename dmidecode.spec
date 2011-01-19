@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        2.11
-Release:        1%{?dist}
+Release:        2%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -47,8 +47,10 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
-* Wed Jan 19 2011 Anton Arapov <anton@redhat.com> - 1:2.11-1
+* Wed Jan 19 2011 Anton Arapov <anton@redhat.com> - 1:2.11-2
 - Update to upstream 2.11 release. (#623047)
+
+* Wed Jan 19 2011 Anton Arapov <anton@redhat.com> - 1:2.11-1
 - Fix the changelog's NVR.
 
 * Mon Nov 08 2010 Prarit Bhargava <prarit@redhat.com> - 1:2.10-3

@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        2.11
-Release:        5%{?dist}
+Release:        6%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -53,6 +53,9 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Fri Jan 13 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:2.11-6
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_17_Mass_Rebuild
+
 * Mon Nov 14 2011 Anton Arapov <anton@redhat.com> - 1:2.11-5
 - Fix the wrong call of the dmi_chassis_type function call. Thus fix
   an issue on the systems with the chassis lock available, application

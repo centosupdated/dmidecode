@@ -1,18 +1,12 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
-Version:        2.11
-Release:        10%{?dist}
+Version:        2.12
+Release:        1%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
 Source0:        %{name}-%{version}.tar.bz2
 URL:            http://www.nongnu.org/dmidecode/
-Patch0:         dmidecode-2.11-type16-fix.patch
-Patch1:         dmidecode-2.11-smbios-271.patch
-Patch2:         dmidecode-2.11-chassis_fix.patch
-Patch3:         dmidecode-2.11-dmidecode_fix.patch
-Patch4:         dmidecode-2.11-dmioem_hp_fix.patch
-Patch5:         dmidecode-2.11-manpage_update.patch
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64
@@ -30,12 +24,6 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
-%patch0 -p1 -b .type16_fix
-%patch1 -p1 -b .smbios271
-%patch2 -p1 -b .chassis_fix
-%patch3 -p1 -b .dmidecode_fix
-%patch4 -p1 -b .dmioem_hp_fix
-%patch5 -p1 -b .manpage_update
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -59,6 +47,9 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Wed Apr 17 2013 Anton Arapov <anton@redhat.com> - 1:2:12-1
+- Update to upstream 2.12 release.
+
 * Wed Feb 13 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:2.11-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
 

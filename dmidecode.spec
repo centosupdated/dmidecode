@@ -49,7 +49,7 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
-* Fri May 09 2013 Anton Arapov <anton@redhat.com> - 1:2.12-3
+* Thu May 09 2013 Anton Arapov <anton@redhat.com> - 1:2.12-3
 - Accomodate few more necesary, to enable SMBIOS v2.8, changes from upstream.
 
 * Fri Apr 26 2013 Anton Arapov <anton@redhat.com> - 1:2.12-2

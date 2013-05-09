@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        2.12
-Release:        2%{?dist}
+Release:        3%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -49,6 +49,9 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Fri May 09 2013 Anton Arapov <anton@redhat.com> - 1:2.12-3
+- Accomodate few more necesary, to enable SMBIOS v2.8, changes from upstream.
+
 * Fri Apr 26 2013 Anton Arapov <anton@redhat.com> - 1:2.12-2
 - Fixup, so that it actually read SMBIOS 2.8.0 table.
 

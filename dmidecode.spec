@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        2.12
-Release:        3%{?dist}
+Release:        4%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -49,6 +49,9 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:2.12-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
+
 * Thu May 09 2013 Anton Arapov <anton@redhat.com> - 1:2.12-3
 - Accomodate few more necesary, to enable SMBIOS v2.8, changes from upstream.
 

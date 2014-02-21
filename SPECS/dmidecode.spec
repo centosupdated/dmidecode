@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        2.12
-Release:        3%{?dist}
+Release:        5%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -10,7 +10,7 @@ URL:            http://www.nongnu.org/dmidecode/
 Patch0:         dmidecode-2.12-smbios_fix.patch
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
-ExclusiveArch:  %{ix86} x86_64 ia64
+ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
 
 %description
 dmidecode reports information about x86 & ia64 hardware as described in the
@@ -41,7 +41,7 @@ rm -rf ${buildroot}
 %defattr(-,root,root)
 %doc AUTHORS CHANGELOG LICENSE README
 %{_sbindir}/dmidecode
-%ifnarch ia64
+%ifarch %{ix86} x86_64
 %{_sbindir}/vpddecode
 %{_sbindir}/ownership
 %{_sbindir}/biosdecode
@@ -49,6 +49,12 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Fri Feb 21 2014 Anton Arapov <anton@redhat.com> - 2.12-5
+- Spec file fixes for the Aarch64. (John Feeney )
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:2.12-4
+- Mass rebuild 2013-12-27
+
 * Thu May 09 2013 Anton Arapov <anton@redhat.com> - 1:2.12-3
 - Accomodate few more necesary, to enable SMBIOS v2.8, changes from upstream.
 

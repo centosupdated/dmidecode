@@ -1,13 +1,23 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        2.12
-Release:        5%{?dist}
+Release:        9%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
 Source0:        %{name}-%{version}.tar.bz2
 URL:            http://www.nongnu.org/dmidecode/
 Patch0:         dmidecode-2.12-smbios_fix.patch
+Patch1:         dmidecode-use-common-function-to-get-SMBIOS-version.patch
+Patch2:         dmidecode-use-common-function-to-put-SMBIOS-in-dumpf.patch
+Patch3:         dmidecode-move-memory-map-function-from-dmi_decode.patch
+Patch4:         dmidecode-add-dmi-sysfs-support.patch
+Patch5:         Add-libdmifs-from-Linaro.patch
+Patch6:         Support-SMBIOS-3.0-64-bit-header.patch
+Patch7:         dmidecode-support-for-ddr4-mem.patch
+Patch8:         dmidecode-only-use-SMBIOS3-on-aarch64-systems.patch
+Patch9:         Support-upstream-filename-for-smbios-64-bit-header.patch
+Patch10:        dmidecode-update-oem-decode.patch
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -26,7 +36,16 @@ I/O ports (e.g. serial, parallel, USB).
 %prep
 %setup -q
 %patch0 -p1 -b .smbios_fix
-
+%patch1 -p1 -b .smbios_ver
+%patch2 -p1 -b .smbios_dump
+%patch3 -p1 -b .smbios_memmap
+%patch4 -p1 -b .dmi_sysfs
+%patch5 -p1 -b .libdmifs
+%patch6 -p1 -b .smbios3
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
 
@@ -49,6 +68,24 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Mon Sep 21 2015 Petr Oros <poros@redhat.com> - 1:2.12-9
+- dmioem: Decode Acer-specific DMI type 170
+- dmioem: Decode HP-specific DMI types 212 and 219
+- dmioem: Decode HP-specific DMI type 233, and refactored 209 and 221 to use a common function
+- Resolves: #1232501
+
+* Thu Jul 23 2015 Petr Oros <poros@redhat.com> - 1:2.12-8
+- Support upstream sysfs filename for smbios entry point (Mark Salter)
+- Resolves: #1232153
+
+* Thu Jul 16 2015 Petr Oros <poros@redhat.com> - 1:2.12-7
+- only use SMBIOS3 on aarch64 systems (Jeffrey Bastian)
+- Resolves: #1242409
+
+* Wed May 13 2015 Petr Oros <poros@redhat.com> - 1:2.12-6
+- Add preliminary support for SMBIOS 64-bit entry point (Mark Salter)
+- Add support for DDR4 memmory
+
 * Fri Feb 21 2014 Anton Arapov <anton@redhat.com> - 2.12-5
 - Spec file fixes for the Aarch64. (John Feeney )
 

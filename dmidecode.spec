@@ -1,13 +1,21 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
-Version:        2.12
-Release:        9%{?dist}
+Version:        3.0
+Release:        1%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
-Source0:        %{name}-%{version}.tar.bz2
+Source0:        %{name}-%{version}.tar.xz
 URL:            http://www.nongnu.org/dmidecode/
-Patch0:         dmidecode-2.12-smbios_fix.patch
+Patch1:         0001-Add-no-sysfs-option-description-to-h-output.patch
+Patch2:         0002-Avoid-SIGBUS-on-mmap-failure.patch
+Patch3:         0003-Fix-error-paths-in-mem_chunk.patch
+Patch4:         0004-dmidecode-Handle-OEM-specific-types-in-group-associa.patch
+Patch5:         0005-Fix-No-SMBIOS-nor-DMI-entry-point-found-on-SMBIOS3.patch
+Patch6:         0006-dmidecode-Introduce-SYS_FIRMWARE_DIR.patch
+Patch7:         0007-Let-read_file-return-the-actual-data-size.patch
+Patch8:         0008-dmidecode-Use-read_file-to-read-the-DMI-table-from-s.patch
+Patch9:         0009-dmidecode-Check-sysfs-entry-point-length.patch
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
 
@@ -24,7 +32,15 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
-%patch0 -p1 -b .smbios_fix
+%patch1 -p1 -b .no_sysfs
+%patch2 -p1 -b .avoid_sigbus
+%patch3 -p1 -b .fix_errorpaths
+%patch4 -p1 -b .oem_specific
+%patch5 -p1 -b .entry_point
+%patch6 -p1 -b .sys_firmware_dir
+%patch7 -p1 -b .return_actual
+%patch8 -p1 -b .read_file
+%patch9 -p1 -b .sysfs_entry_check
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -45,6 +61,9 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Thu Jan 21 2016 Anton Arapov <arapov@gmail.com> - 1:3.0-1
+- dmidecode v3 patched up to commit e5c73239404
+
 * Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1:2.12-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
 

@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -17,6 +17,7 @@ Patch7:         0007-Let-read_file-return-the-actual-data-size.patch
 Patch8:         0008-dmidecode-Use-read_file-to-read-the-DMI-table-from-s.patch
 Patch9:         0009-dmidecode-Check-sysfs-entry-point-length.patch
 Patch10:	0010-Use-DWORD-for-Structure-table-maximum-size-in-SMBIOS.patch
+Patch11:	0011-dmidecode-Hide-irrelevant-fixup-message.patch
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
 
@@ -43,6 +44,7 @@ I/O ports (e.g. serial, parallel, USB).
 %patch8 -p1 -b .read_file
 %patch9 -p1 -b .sysfs_entry_check
 %patch10 -p1 -b .dword
+%patch11 -p1 -b .hide_fixup_msg
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -63,6 +65,10 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Mon May 30 2016 Anton Arapov <arapov@gmail.com> - 1:3.0-3
+- Hide irrelevant fixup message
+- patched up to commit cff11afa886
+
 * Tue Feb 02 2016 Anton Arapov <arapov@gmail.com> - 1:3.0-2
 - Use DWORD for Structure table maximum size in SMBIOS3
 - patched up to commit ab02b117511

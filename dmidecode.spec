@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -18,7 +18,7 @@ Patch8:         0008-dmidecode-Use-read_file-to-read-the-DMI-table-from-s.patch
 Patch9:         0009-dmidecode-Check-sysfs-entry-point-length.patch
 Patch10:	0010-Use-DWORD-for-Structure-table-maximum-size-in-SMBIOS.patch
 Patch11:	0011-dmidecode-Hide-irrelevant-fixup-message.patch
-Patch30:	dmidecode-3.0-unmask_lrdimm.patch
+Patch12:	0012-dmidecode-Unmask-LRDIMM-in-memory-type-detail.patch
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
 
@@ -46,7 +46,7 @@ I/O ports (e.g. serial, parallel, USB).
 %patch9 -p1 -b .sysfs_entry_check
 %patch10 -p1 -b .dword
 %patch11 -p1 -b .hide_fixup_msg
-%patch30 -p1 -b .unmask_lrdimm
+%patch12 -p1 -b .unmask_lrdimm
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -67,6 +67,9 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Thu Jul 07 2016 Anton Arapov <arapov@gmail.com> - 1:3.0-5
+- patched up to commit a50565a65c9
+
 * Wed Jun 29 2016 Anton Arapov <arapov@gmail.com> - 1:3.0-4
 - Applied out-a-tree patch from Petr Oros: dmidecode: Unmask LRDIMM in memory type detail
 

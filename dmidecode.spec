@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -16,9 +16,14 @@ Patch6:         0006-dmidecode-Introduce-SYS_FIRMWARE_DIR.patch
 Patch7:         0007-Let-read_file-return-the-actual-data-size.patch
 Patch8:         0008-dmidecode-Use-read_file-to-read-the-DMI-table-from-s.patch
 Patch9:         0009-dmidecode-Check-sysfs-entry-point-length.patch
-Patch10:	0010-Use-DWORD-for-Structure-table-maximum-size-in-SMBIOS.patch
-Patch11:	0011-dmidecode-Hide-irrelevant-fixup-message.patch
-Patch12:	0012-dmidecode-Unmask-LRDIMM-in-memory-type-detail.patch
+Patch10:        0010-Use-DWORD-for-Structure-table-maximum-size-in-SMBIOS.patch
+Patch11:        0011-dmidecode-Hide-irrelevant-fixup-message.patch
+Patch12:        0012-dmidecode-Unmask-LRDIMM-in-memory-type-detail.patch
+Patch13:        0013-dmidecode-Clarify-error-message-on-table-read-failur.patch
+Patch14:        0014-dmidecode-Move-error-messages-to-stderr.patch
+Patch15:        0015-Clarify-a-comment-in-dmi_memory_device_extended_size.patch
+Patch16:        0016-Prevent-static-code-analyzer-confusion.patch
+Patch17:        0017-Cygwin-is-no-longer-supported.patch
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
 
@@ -47,6 +52,11 @@ I/O ports (e.g. serial, parallel, USB).
 %patch10 -p1 -b .dword
 %patch11 -p1 -b .hide_fixup_msg
 %patch12 -p1 -b .unmask_lrdimm
+%patch13 -p1 -b .clarify_error
+%patch14 -p1 -b .stderr
+%patch15 -p1 -b .clarify_comment
+%patch16 -p1 -b .no_confusion
+%patch17 -p1 -b .no_cygwin
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -67,6 +77,9 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Tue Oct 18 2016 Anton Arapov <aarapov@redhat.com> - 1:3.0-6
+- patched up to commit df9ebd5ffbe
+
 * Thu Jul 07 2016 Anton Arapov <arapov@gmail.com> - 1:3.0-5
 - patched up to commit a50565a65c9
 

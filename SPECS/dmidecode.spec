@@ -1,23 +1,23 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
-Version:        2.12
-Release:        9%{?dist}
+Version:        3.0
+Release:        2%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
-Source0:        %{name}-%{version}.tar.bz2
+Source0:        %{name}-%{version}.tar.xz
 URL:            http://www.nongnu.org/dmidecode/
-Patch0:         dmidecode-2.12-smbios_fix.patch
-Patch1:         dmidecode-use-common-function-to-get-SMBIOS-version.patch
-Patch2:         dmidecode-use-common-function-to-put-SMBIOS-in-dumpf.patch
-Patch3:         dmidecode-move-memory-map-function-from-dmi_decode.patch
-Patch4:         dmidecode-add-dmi-sysfs-support.patch
-Patch5:         Add-libdmifs-from-Linaro.patch
-Patch6:         Support-SMBIOS-3.0-64-bit-header.patch
-Patch7:         dmidecode-support-for-ddr4-mem.patch
-Patch8:         dmidecode-only-use-SMBIOS3-on-aarch64-systems.patch
-Patch9:         Support-upstream-filename-for-smbios-64-bit-header.patch
-Patch10:        dmidecode-update-oem-decode.patch
+Patch0:         0001-Add-no-sysfs-option-description-to-h-output.patch
+Patch1:         0002-Avoid-SIGBUS-on-mmap-failure.patch
+Patch2:         0003-Fix-error-paths-in-mem_chunk.patch
+Patch3:         0004-dmidecode-Handle-OEM-specific-types-in-group-associa.patch
+Patch4:         0005-Fix-No-SMBIOS-nor-DMI-entry-point-found-on-SMBIOS3.patch
+Patch5:         0006-dmidecode-Introduce-SYS_FIRMWARE_DIR.patch
+Patch6:         0007-Let-read_file-return-the-actual-data-size.patch
+Patch7:         0008-dmidecode-Use-read_file-to-read-the-DMI-table-from-s.patch
+Patch8:         0009-dmidecode-Check-sysfs-entry-point-length.patch
+Patch9:         0010-Use-DWORD-for-Structure-table-maximum-size-in-SMBIOS.patch
+Patch10:        0001-dmidecode-Unmask-LRDIMM-in-memmory-type-detail.patch
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -35,17 +35,18 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
-%patch0 -p1 -b .smbios_fix
-%patch1 -p1 -b .smbios_ver
-%patch2 -p1 -b .smbios_dump
-%patch3 -p1 -b .smbios_memmap
-%patch4 -p1 -b .dmi_sysfs
-%patch5 -p1 -b .libdmifs
-%patch6 -p1 -b .smbios3
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
+%patch0 -p1 -b .no_sysfs
+%patch1 -p1 -b .avoid_sigbus
+%patch2 -p1 -b .fix_errorpaths
+%patch3 -p1 -b .oem_specific
+%patch4 -p1 -b .entry_point
+%patch5 -p1 -b .sys_firmware_dir
+%patch6 -p1 -b .return_actual
+%patch7 -p1 -b .read_file
+%patch8 -p1 -b .sysfs_entry_check
+%patch9 -p1 -b .dword
+%patch10 -p1 -b .fix_lrdimm
+
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
 
@@ -57,10 +58,11 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 rm -rf ${buildroot}
 
 %files
-%defattr(-,root,root)
-%doc AUTHORS CHANGELOG LICENSE README
+%doc AUTHORS CHANGELOG README
+%{!?_licensedir:%global license %%doc}
+%license LICENSE
 %{_sbindir}/dmidecode
-%ifarch %{ix86} x86_64
+%ifnarch ia64 aarch64
 %{_sbindir}/vpddecode
 %{_sbindir}/ownership
 %{_sbindir}/biosdecode
@@ -68,6 +70,14 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Wed Jun 29 2016 Petr Oros <poros@redhat.com> - 1:3.0-2
+- Unmask LRDIMM in memmory type detail
+- Resolves: #1321342
+
+* Wed May 4 2016 Petr Oros <poros@redhat.com> - 1:3.0-1
+- Update to upstream 3.0 release.
+- Resolves: #1273487
+
 * Mon Sep 21 2015 Petr Oros <poros@redhat.com> - 1:2.12-9
 - dmioem: Decode Acer-specific DMI type 170
 - dmioem: Decode HP-specific DMI types 212 and 219

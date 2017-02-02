@@ -82,7 +82,7 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
-* Thu Feb 02 2016 Anton Arapov <aarapov@redhat.com> - 1:3.0-7
+* Thu Feb 02 2017 Anton Arapov <aarapov@redhat.com> - 1:3.0-7
 - patched up to commit adbd050d70b
 
 * Tue Oct 18 2016 Anton Arapov <aarapov@redhat.com> - 1:3.0-6

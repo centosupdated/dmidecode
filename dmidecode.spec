@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.0
-Release:        6%{?dist}
+Release:        7%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -24,6 +24,9 @@ Patch14:        0014-dmidecode-Move-error-messages-to-stderr.patch
 Patch15:        0015-Clarify-a-comment-in-dmi_memory_device_extended_size.patch
 Patch16:        0016-Prevent-static-code-analyzer-confusion.patch
 Patch17:        0017-Cygwin-is-no-longer-supported.patch
+Patch18:        0018-Only-decode-one-DMI-table.patch
+Patch19:        0019-biosdecode-Decode-Intel-Multiprocessor-entry-point.patch
+
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
 
@@ -57,6 +60,8 @@ I/O ports (e.g. serial, parallel, USB).
 %patch15 -p1 -b .clarify_comment
 %patch16 -p1 -b .no_confusion
 %patch17 -p1 -b .no_cygwin
+%patch18 -p1 -b .one_dmi
+%patch19 -p1 -b .entry_intel
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -77,6 +82,9 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Thu Feb 02 2016 Anton Arapov <aarapov@redhat.com> - 1:3.0-7
+- patched up to commit adbd050d70b
+
 * Tue Oct 18 2016 Anton Arapov <aarapov@redhat.com> - 1:3.0-6
 - patched up to commit df9ebd5ffbe
 

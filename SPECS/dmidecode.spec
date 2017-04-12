@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.0
-Release:        2%{?dist}
+Release:        2.1%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -18,6 +18,7 @@ Patch7:         0008-dmidecode-Use-read_file-to-read-the-DMI-table-from-s.patch
 Patch8:         0009-dmidecode-Check-sysfs-entry-point-length.patch
 Patch9:         0010-Use-DWORD-for-Structure-table-maximum-size-in-SMBIOS.patch
 Patch10:        0001-dmidecode-Unmask-LRDIMM-in-memmory-type-detail.patch
+Patch11:        0001-dmidecode-Hide-irrelevant-fixup-message.patch
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -46,6 +47,7 @@ I/O ports (e.g. serial, parallel, USB).
 %patch8 -p1 -b .sysfs_entry_check
 %patch9 -p1 -b .dword
 %patch10 -p1 -b .fix_lrdimm
+%patch11 -p1 -b .hide_msg
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -70,6 +72,10 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Tue Dec 6 2016 Petr Oros <poros@redhat.com> - 1:3.0-2.1
+- Hide irrelevant fixup message
+- Resolves: #1401905
+
 * Wed Jun 29 2016 Petr Oros <poros@redhat.com> - 1:3.0-2
 - Unmask LRDIMM in memmory type detail
 - Resolves: #1321342

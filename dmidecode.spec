@@ -1,32 +1,12 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
-Version:        3.0
-Release:        8%{?dist}
+Version:        3.1
+Release:        1%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
 Source0:        %{name}-%{version}.tar.xz
 URL:            http://www.nongnu.org/dmidecode/
-Patch1:         0001-Add-no-sysfs-option-description-to-h-output.patch
-Patch2:         0002-Avoid-SIGBUS-on-mmap-failure.patch
-Patch3:         0003-Fix-error-paths-in-mem_chunk.patch
-Patch4:         0004-dmidecode-Handle-OEM-specific-types-in-group-associa.patch
-Patch5:         0005-Fix-No-SMBIOS-nor-DMI-entry-point-found-on-SMBIOS3.patch
-Patch6:         0006-dmidecode-Introduce-SYS_FIRMWARE_DIR.patch
-Patch7:         0007-Let-read_file-return-the-actual-data-size.patch
-Patch8:         0008-dmidecode-Use-read_file-to-read-the-DMI-table-from-s.patch
-Patch9:         0009-dmidecode-Check-sysfs-entry-point-length.patch
-Patch10:        0010-Use-DWORD-for-Structure-table-maximum-size-in-SMBIOS.patch
-Patch11:        0011-dmidecode-Hide-irrelevant-fixup-message.patch
-Patch12:        0012-dmidecode-Unmask-LRDIMM-in-memory-type-detail.patch
-Patch13:        0013-dmidecode-Clarify-error-message-on-table-read-failur.patch
-Patch14:        0014-dmidecode-Move-error-messages-to-stderr.patch
-Patch15:        0015-Clarify-a-comment-in-dmi_memory_device_extended_size.patch
-Patch16:        0016-Prevent-static-code-analyzer-confusion.patch
-Patch17:        0017-Cygwin-is-no-longer-supported.patch
-Patch18:        0018-Only-decode-one-DMI-table.patch
-Patch19:        0019-biosdecode-Decode-Intel-Multiprocessor-entry-point.patch
-
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
 
@@ -43,25 +23,6 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
-%patch1 -p1 -b .no_sysfs
-%patch2 -p1 -b .avoid_sigbus
-%patch3 -p1 -b .fix_errorpaths
-%patch4 -p1 -b .oem_specific
-%patch5 -p1 -b .entry_point
-%patch6 -p1 -b .sys_firmware_dir
-%patch7 -p1 -b .return_actual
-%patch8 -p1 -b .read_file
-%patch9 -p1 -b .sysfs_entry_check
-%patch10 -p1 -b .dword
-%patch11 -p1 -b .hide_fixup_msg
-%patch12 -p1 -b .unmask_lrdimm
-%patch13 -p1 -b .clarify_error
-%patch14 -p1 -b .stderr
-%patch15 -p1 -b .clarify_comment
-%patch16 -p1 -b .no_confusion
-%patch17 -p1 -b .no_cygwin
-%patch18 -p1 -b .one_dmi
-%patch19 -p1 -b .entry_intel
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -82,6 +43,10 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Wed May 24 2017 Anton Arapov <aarapov@redhat.com> - 1:3.1-1
+- updated to upstream v3.1
+- Supported SMBIOS spec up to v3.1.1
+
 * Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1:3.0-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
 

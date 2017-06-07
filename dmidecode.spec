@@ -1,11 +1,12 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
 Source0:        %{name}-%{version}.tar.xz
+Patch0:         0001-dmidecode-Add-system-family-direct-string-option.patch
 URL:            http://www.nongnu.org/dmidecode/
 BuildRequires:  automake autoconf
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -23,6 +24,7 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
+%patch0 -p1 -b .system-family
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS"
@@ -43,6 +45,9 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Thu Jun 08 2017 Anton Arapov <aarapov@redhat.com> - 1:3.1-2
+- patched up to upstream commit aad65d8a53
+
 * Wed May 24 2017 Anton Arapov <aarapov@redhat.com> - 1:3.1-1
 - updated to upstream v3.1
 - Supported SMBIOS spec up to v3.1.1

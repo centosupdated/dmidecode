@@ -3,7 +3,6 @@ Name:           dmidecode
 Version:        3.1
 Release:        4%{?dist}
 Epoch:          1
-Group:          System Environment/Base
 License:        GPLv2+
 Source0:        %{name}-%{version}.tar.xz
 Patch0:         0001-dmidecode-Add-system-family-direct-string-option.patch

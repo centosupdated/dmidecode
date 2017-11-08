@@ -26,7 +26,7 @@ I/O ports (e.g. serial, parallel, USB).
 %patch0 -p1 -b .system-family
 
 %build
-make %{?_smp_mflags} CFLAGS="%{optflags}"
+make %{?_smp_mflags} CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
 
 %install
 make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-man

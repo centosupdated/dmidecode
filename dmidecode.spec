@@ -7,7 +7,7 @@ License:        GPLv2+
 Source0:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
 Patch0:         0001-dmidecode-Add-system-family-direct-string-option.patch
 URL:            http://www.nongnu.org/dmidecode/
-BuildRequires:  automake autoconf
+BuildRequires:  gcc make
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
 
 %description

@@ -4,7 +4,7 @@ Version:        3.1
 Release:        4%{?dist}
 Epoch:          1
 License:        GPLv2+
-Source0:        %{name}-%{version}.tar.xz
+Source0:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
 Patch0:         0001-dmidecode-Add-system-family-direct-string-option.patch
 URL:            http://www.nongnu.org/dmidecode/
 BuildRequires:  automake autoconf

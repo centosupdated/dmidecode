@@ -72,7 +72,7 @@ make %{?_smp_mflags} CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
 make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-man
 
 %files
-%doc AUTHORS CHANGELOG README
+%doc AUTHORS NEWS README
 %{!?_licensedir:%global license %%doc}
 %license LICENSE
 %{_sbindir}/dmidecode

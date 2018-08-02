@@ -1,11 +1,31 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Epoch:          1
 License:        GPLv2+
 Source0:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
-Patch0:         0001-dmidecode-Add-system-family-direct-string-option.patch
+Patch1:         0001-Exclude-.gitignore-from-published-packages.patch
+Patch2:         0002-Use-the-appropriate-git-diff-drivers-for-C-source-fi.patch
+Patch3:         0003-dmidecode-Add-system-family-direct-string-option.patch
+Patch4:         0004-Goodbye-CHANGELOG-welcome-NEWS.patch
+Patch5:         0005-Fix-install-doc-target.patch
+Patch6:         0006-biosdecode-Add-option-pir-full.patch
+Patch7:         0007-biosdecode-Clean-up-the-PIR-table-output.patch
+Patch8:         0008-biosdecode-Avoid-repeating-pointer-arithmetic.patch
+Patch9:         0009-dmioem-Reflect-HPE-s-new-company-name.patch
+Patch10:        0010-dmioem-Sort-vendor-names-alphabetically.patch
+Patch11:        0011-UEFI-support-on-FreeBSD.patch
+Patch12:        0012-dmidecode-Share-common-EFI-code.patch
+Patch13:        0013-dmidecode-Fix-firmware-version-of-TPM-device.patch
+Patch14:        0014-dmioem-decode-HPE-UEFI-type-219-Misc-Features.patch
+Patch15:        0015-dmidecode-Use-lowercase-letters-for-UUID.patch
+Patch16:        0016-dmidecode-Extensions-to-Memory-Device-Type-17.patch
+Patch17:        0017-dmidecode-Add-option-to-filter-output-based-upon-han.patch
+Patch18:        0018-dmidecode-Argument-processing.patch
+Patch19:        0019-dmidecode-Avoid-OOB-read-on-invalid-entry-point-leng.patch
+Patch20:        0020-dmidecode-Validate-structure-completeness-before-dec.patch
+Patch21:        0021-dmidecode-Don-t-allocate-more-memory-than-needed.patch
 URL:            http://www.nongnu.org/dmidecode/
 BuildRequires:  gcc make
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -23,7 +43,27 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
-%patch0 -p1 -b .system-family
+#%patch1 -p1
+#%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
@@ -44,6 +84,9 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Thu Aug 02 2018 Anton Arapov <aarapov@redhat.com> - 1:3.1-7
+- patched up to upstream commit bd78a5dfd4
+
 * Thu Jul 12 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1:3.1-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
 

@@ -1,25 +1,17 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
-Version:        3.1
-Release:        2%{?dist}
+Version:        3.2
+Release:        3%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
 Source0:        %{name}-%{version}.tar.xz
 URL:            http://www.nongnu.org/dmidecode/
-Patch0:         0001-dmidecode-Add-system-family-direct-string-option.patch
-Patch1:         0002-Goodbye-CHANGELOG-welcome-NEWS.patch
-Patch2:         0003-Fix-install-doc-target.patch
-Patch3:         0004-biosdecode-Add-option-pir-full.patch
-Patch4:         0005-biosdecode-Clean-up-the-PIR-table-output.patch
-Patch5:         0006-biosdecode-Avoid-repeating-pointer-arithmetic.patch
-Patch6:         0007-dmioem-Reflect-HPE-s-new-company-name.patch
-Patch7:         0008-dmioem-Sort-vendor-names-alphabetically.patch
-Patch8:         0009-UEFI-support-on-FreeBSD.patch
-Patch9:         0010-dmidecode-Share-common-EFI-code.patch
-Patch10:        0001-dmidecode-Fix-firmware-version-of-TPM-device.patch
-Patch11:        0002-dmioem-decode-HPE-UEFI-type-219-Misc-Features.patch
-Patch12:        0003-dmidecode-Use-lowercase-letters-for-UUID.patch
+Patch0:         0001-dmidecode-Fix-Redfish-Hostname-print-length.patch
+Patch1:         0002-dmidecode-Don-t-use-memcpy-on-dev-mem-on-arm64.patch
+Patch2:         0003-dmidecode-Use-the-most-appropriate-unit-for-cache-si.patch
+Patch3:         0004-dmidecode-Use-dmi_cache_size_2-in-dmi_cache_size.patch
+Patch4:         0005-dmidecode-Add-Logical-non-volatile-device-to-the-mem.patch
 
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
@@ -38,19 +30,11 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
-%patch0 -p1 -b .add_system_family
-%patch1 -p1 -b .changelog_to_new
-%patch2 -p1 -b .fix_install_doc
-%patch3 -p1 -b .add_option_pir
-%patch4 -p1 -b .clean_up_pir
-%patch5 -p1 -b .avoid_repeating
-%patch6 -p1 -b .reflect_hpe
-%patch7 -p1 -b .sort_vendor_names
-%patch8 -p1 -b .uefi_support_bsd
-%patch9 -p1 -b .share_common_efi
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
+%patch0 -p1 -b .fix_Redfish_print
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS -fPIE" LDFLAGS="-pie -Wl,-z,now"
@@ -75,6 +59,14 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Fri Apr 26 2019 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-3
+- Add "Logical non-volatile device" to the memory device types
+- Resolves: rhbz#1664921
+
+* Tue Nov 6 2018 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-1
+- Sync with upstream 3.2
+- Resolves: rhbz#1628992
+
 * Thu Apr 26 2018 Lianbo Jiang <lijiang@redhat.com> - 1:3.1-1
 - Sync with upstream
 - Resolves: rhbz#1568227

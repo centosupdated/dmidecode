@@ -1,10 +1,28 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 Epoch:          1
 License:        GPLv2+
 Source0:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
+Patch0:		0001-dmidecode-Fix-Redfish-Hostname-print-length.patch
+Patch1:		0002-dmidecode-Don-t-use-memcpy-on-dev-mem-on-arm64.patch
+Patch2:		0003-dmidecode-Use-the-most-appropriate-unit-for-cache-si.patch
+Patch3:		0004-dmidecode-Use-dmi_cache_size_2-in-dmi_cache_size.patch
+Patch4:		0005-dmidecode-Add-Logical-non-volatile-device-to-the-mem.patch
+Patch5:		0006-dmidecode-Reformat-the-FILES-section-of-the-manual-p.patch
+Patch6:		0007-dmidecode-Document-how-the-UUID-fields-are-interpret.patch
+Patch7:		0008-Use-comments-to-separate-sections-in-manual-pages.patch
+Patch8:		0009-dmidecode-Add-missing-standard-include.patch
+Patch9:		0010-dmidecode-Only-scan-dev-mem-for-entry-point-on-x86.patch
+Patch10:	0011-Use-larger-units-for-memory-device-and-BIOS-size.patch
+Patch11:	0012-Fix-formatting-of-TPM-table-output.patch
+Patch12:	0013-dmidecode-Adding-bios-revision-to-s-option.patch
+Patch13:	0014-dmidecode-Adding-firmware-revision-support-to-s-opti.patch
+Patch14:	0015-dmidecode-Fix-System-Slot-Information-for-PCIe-SSD.patch
+Patch15:	0016-Typo.patch
+Patch16:	0017-dmidecode-Add-enumerated-values-from-SMBIOS-3.3.0.patch
+Patch17:	0018-dmidecode-Decode-system-slot-base-bus-width-and-peer.patch
 URL:            http://www.nongnu.org/dmidecode/
 BuildRequires:  gcc make
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -22,6 +40,24 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
@@ -42,6 +78,9 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Mon Nov 18 2019 Anton Arapov <aarapov@redhat.com> - 1:3.2-4
+- v3.2 patched up to upstream commit 62bce59f
+
 * Wed Jul 24 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1:3.2-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
 

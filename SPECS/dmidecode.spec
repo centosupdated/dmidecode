@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.2
-Release:        3%{?dist}
+Release:        5%{?dist}
 Epoch:          1
 License:        GPLv2+
 Source0:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
@@ -12,6 +12,19 @@ Patch1:         0002-dmidecode-Don-t-use-memcpy-on-dev-mem-on-arm64.patch
 Patch2:         0003-dmidecode-Use-the-most-appropriate-unit-for-cache-si.patch
 Patch3:         0004-dmidecode-Use-dmi_cache_size_2-in-dmi_cache_size.patch
 Patch4:         0005-dmidecode-Add-Logical-non-volatile-device-to-the-mem.patch
+Patch5:         0001-dmidecode-Reformat-the-FILES-section-of-the-manual-p.patch
+Patch6:         0002-dmidecode-Document-how-the-UUID-fields-are-interpret.patch
+Patch7:         0003-Use-comments-to-separate-sections-in-manual-pages.patch
+Patch8:         0004-dmidecode-Add-missing-standard-include.patch
+Patch9:         0005-dmidecode-Only-scan-dev-mem-for-entry-point-on-x86.patch
+Patch10:        0006-Use-larger-units-for-memory-device-and-BIOS-size.patch
+Patch11:        0007-Fix-formatting-of-TPM-table-output.patch
+Patch12:        0008-dmidecode-Adding-bios-revision-to-s-option.patch
+Patch13:        0009-dmidecode-Adding-firmware-revision-support-to-s-opti.patch
+Patch14:        0010-dmidecode-Fix-System-Slot-Information-for-PCIe-SSD.patch
+Patch15:        0011-Typo.patch
+Patch16:        0001-dmidecode-Add-enumerated-values-from-SMBIOS-3.3.0.patch
+Patch17:        0002-dmidecode-Decode-system-slot-base-bus-width-and-peer.patch
 
 BuildRequires:  gcc make
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -34,6 +47,19 @@ I/O ports (e.g. serial, parallel, USB).
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
@@ -54,6 +80,14 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Sun Oct 27 2019 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-5
+- Fix the "OUT OF SPEC" for type 9
+- Resolves: rhbz#1763678
+
+* Mon Oct 21 2019 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-4
+- Updated to the latest upstream(a808e6ef4ebc ("Typo"))
+- Resolves: rhbz#1725435
+
 * Mon Apr 22 2019 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-3
 - Add "Logical non-volatile device" to the memory device types
 - Resolves: rhbz#1664573

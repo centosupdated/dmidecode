@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.2
-Release:        3%{?dist}
+Release:        5%{?dist}
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -12,6 +12,18 @@ Patch1:         0002-dmidecode-Don-t-use-memcpy-on-dev-mem-on-arm64.patch
 Patch2:         0003-dmidecode-Use-the-most-appropriate-unit-for-cache-si.patch
 Patch3:         0004-dmidecode-Use-dmi_cache_size_2-in-dmi_cache_size.patch
 Patch4:         0005-dmidecode-Add-Logical-non-volatile-device-to-the-mem.patch
+Patch5:         0001-dmidecode-Fix-System-Slot-Information-for-PCIe-SSD.patch
+Patch6:         0001-dmidecode-Reformat-the-FILES-section-of-the-manual-p.patch
+Patch7:         0002-dmidecode-Document-how-the-UUID-fields-are-interpret.patch
+Patch8:         0003-Use-comments-to-separate-sections-in-manual-pages.patch
+Patch9:         0004-dmidecode-Add-missing-standard-include.patch
+Patch10:        0005-dmidecode-Only-scan-dev-mem-for-entry-point-on-x86.patch
+Patch11:        0006-Fix-formatting-of-TPM-table-output.patch
+Patch12:        0007-dmidecode-Adding-bios-revision-to-s-option.patch
+Patch13:        0008-dmidecode-Adding-firmware-revision-support-to-s-opti.patch
+Patch14:        0009-Typo.patch
+Patch15:        0010-dmidecode-Add-enumerated-values-from-SMBIOS-3.3.0.patch
+Patch16:        0011-dmidecode-Decode-system-slot-base-bus-width-and-peer.patch
 
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
@@ -35,6 +47,18 @@ I/O ports (e.g. serial, parallel, USB).
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS -fPIE" LDFLAGS="-pie -Wl,-z,now"
@@ -59,6 +83,16 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Mon Mar 30 2020 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-5
+- Revert this patch("Use larger units for memory device and BIOS size")
+- Resolves: rhbz#1767323
+
+* Wed Mar 18 2020 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-4
+- Fix System Slot Information for PCIe SSD
+- Resolves: rhbz#1793900
+- Sync with upstream(commit:62bce59fed1)
+- Resolves: rhbz#1767323
+
 * Fri Apr 26 2019 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-3
 - Add "Logical non-volatile device" to the memory device types
 - Resolves: rhbz#1664921

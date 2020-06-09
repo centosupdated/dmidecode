@@ -1,0 +1,67 @@
+From fd4a87bffcf55db6c9c9d460b1b0b5e6fe9a0f03 Mon Sep 17 00:00:00 2001
+From: Jean Delvare <jdelvare@suse.de>
+Date: Wed, 1 Apr 2020 10:04:27 +0200
+Subject: [PATCH 21/23] dmidecode: Update copyright year
+
+---
+ Makefile    | 2 +-
+ dmidecode.c | 2 +-
+ dmidecode.h | 2 +-
+ dmioem.c    | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 5d58266ef2de..97a1782fde3f 100644
+--- a/Makefile
++++ b/Makefile
+@@ -4,7 +4,7 @@
+ #   VPD Decode
+ #
+ #   Copyright (C) 2000-2002 Alan Cox <alan@redhat.com>
+-#   Copyright (C) 2002-2015 Jean Delvare <jdelvare@suse.de>
++#   Copyright (C) 2002-2020 Jean Delvare <jdelvare@suse.de>
+ #
+ #   This program is free software; you can redistribute it and/or modify
+ #   it under the terms of the GNU General Public License as published by
+diff --git a/dmidecode.c b/dmidecode.c
+index d0dc98467bdc..981fe9697458 100644
+--- a/dmidecode.c
++++ b/dmidecode.c
+@@ -2,7 +2,7 @@
+  * DMI Decode
+  *
+  *   Copyright (C) 2000-2002 Alan Cox <alan@redhat.com>
+- *   Copyright (C) 2002-2019 Jean Delvare <jdelvare@suse.de>
++ *   Copyright (C) 2002-2020 Jean Delvare <jdelvare@suse.de>
+  *
+  *   This program is free software; you can redistribute it and/or modify
+  *   it under the terms of the GNU General Public License as published by
+diff --git a/dmidecode.h b/dmidecode.h
+index 9ecc1791702d..1dc59a7e5536 100644
+--- a/dmidecode.h
++++ b/dmidecode.h
+@@ -1,7 +1,7 @@
+ /*
+  * This file is part of the dmidecode project.
+  *
+- *   Copyright (C) 2005-2008 Jean Delvare <jdelvare@suse.de>
++ *   Copyright (C) 2005-2020 Jean Delvare <jdelvare@suse.de>
+  *
+  *   This program is free software; you can redistribute it and/or modify
+  *   it under the terms of the GNU General Public License as published by
+diff --git a/dmioem.c b/dmioem.c
+index 9d6ec7520287..60b667416563 100644
+--- a/dmioem.c
++++ b/dmioem.c
+@@ -2,7 +2,7 @@
+  * Decoding of OEM-specific entries
+  * This file is part of the dmidecode project.
+  *
+- *   Copyright (C) 2007-2008 Jean Delvare <jdelvare@suse.de>
++ *   Copyright (C) 2007-2020 Jean Delvare <jdelvare@suse.de>
+  *
+  *   This program is free software; you can redistribute it and/or modify
+  *   it under the terms of the GNU General Public License as published by
+-- 
+2.17.1
+

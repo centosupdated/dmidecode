@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.2
-Release:        5%{?dist}
+Release:        6%{?dist}
 Epoch:          1
 License:        GPLv2+
 Source0:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
@@ -25,6 +25,29 @@ Patch14:        0010-dmidecode-Fix-System-Slot-Information-for-PCIe-SSD.patch
 Patch15:        0011-Typo.patch
 Patch16:        0001-dmidecode-Add-enumerated-values-from-SMBIOS-3.3.0.patch
 Patch17:        0002-dmidecode-Decode-system-slot-base-bus-width-and-peer.patch
+Patch18:        0001-dmidecode-Print-type-33-name-unconditionally.patch
+Patch19:        0002-dmidecode-Don-t-choke-on-invalid-processor-voltage.patch
+Patch20:        0003-dmidecode-Simplify-the-formatting-of-memory-error-st.patch
+Patch21:        0004-dmidecode-Fix-the-alignment-of-type-25-name.patch
+Patch22:        0005-dmidecode-Code-indentation-fixes.patch
+Patch23:        0006-dmidecode-Reduce-the-indentation-of-type-42-structur.patch
+Patch24:        0007-dmidecode-Move-type-42-warning-messages-to-stderr.patch
+Patch25:        0008-dmidecode-Refactor-ASCII-filtering-of-DMI-strings.patch
+Patch26:        0009-dmidecode-Add-helper-function-pr_comment.patch
+Patch27:        0010-dmidecode-Add-helper-function-pr_info.patch
+Patch28:        0011-dmidecode-Protect-dmidecode.h-against-double-inclusi.patch
+Patch29:        0012-dmidecode-Add-helper-function-pr_handle.patch
+Patch30:        0013-dmidecode-Add-helper-function-pr_handle_name.patch
+Patch31:        0014-dmidecode-Add-helper-function-pr_attr.patch
+Patch32:        0015-dmidecode-Add-helper-functions-pr_list_start-item-en.patch
+Patch33:        0016-dmidecode-Add-helper-function-pr_subattr.patch
+Patch34:        0017-dmidecode-Use-the-print-helpers-in-dump-mode-too.patch
+Patch35:        0018-dmidecode-Add-helper-function-for-separators.patch
+Patch36:        0019-dmidecode-Add-helper-function-for-structure-errors.patch
+Patch37:        0020-dmidecode-White-space-fixes.patch
+Patch38:        0021-dmidecode-Update-copyright-year.patch
+Patch39:        0022-dmidecode-Add-missing-build-dependencies-on-dmioutpu.patch
+Patch40:        0023-Allow-overriding-build-settings-from-the-environment.patch
 
 BuildRequires:  gcc make
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -60,6 +83,29 @@ I/O ports (e.g. serial, parallel, USB).
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
+%patch27 -p1
+%patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
+%patch32 -p1
+%patch33 -p1
+%patch34 -p1
+%patch35 -p1
+%patch36 -p1
+%patch37 -p1
+%patch38 -p1
+%patch39 -p1
+%patch40 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
@@ -80,6 +126,11 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Wed May 20 2020 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-6
+- Updated to the latest upstream(5b3c8e995026 ("Allow overriding
+  build settings from the environment"))
+- Resolves: rhbz#1796581
+
 * Sun Oct 27 2019 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-5
 - Fix the "OUT OF SPEC" for type 9
 - Resolves: rhbz#1763678

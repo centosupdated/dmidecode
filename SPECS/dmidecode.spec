@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.2
-Release:        5%{?dist}
+Release:        5%{?dist}.1
 Epoch:          1
 Group:          System Environment/Base
 License:        GPLv2+
@@ -24,6 +24,9 @@ Patch13:        0008-dmidecode-Adding-firmware-revision-support-to-s-opti.patch
 Patch14:        0009-Typo.patch
 Patch15:        0010-dmidecode-Add-enumerated-values-from-SMBIOS-3.3.0.patch
 Patch16:        0011-dmidecode-Decode-system-slot-base-bus-width-and-peer.patch
+Patch17:        0001-dmidecode-Add-new-system-slot-types-from-SMBIOS-spec.patch
+Patch18:        0002-dmidecode-Skip-details-of-uninstalled-memory-modules.patch
+Patch19:        0003-Missing-comma-in-the-dmi_slot_type.patch
 
 Buildroot:      %{_tmppath}/%{name}-%{version}-root
 BuildRequires:  automake autoconf
@@ -59,6 +62,9 @@ I/O ports (e.g. serial, parallel, USB).
 %patch14 -p1
 %patch15 -p1
 %patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS -fPIE" LDFLAGS="-pie -Wl,-z,now"
@@ -83,6 +89,10 @@ rm -rf ${buildroot}
 %{_mandir}/man8/*
 
 %changelog
+* Tue Jan 12 2021 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-5.1
+- Fix the "OUT OF SPEC" error for empty NVMe and DIMM slots
+- Resolves: rhbz#1858345
+
 * Mon Mar 30 2020 Lianbo Jiang <lijiang@redhat.com> - 1:3.2-5
 - Revert this patch("Use larger units for memory device and BIOS size")
 - Resolves: rhbz#1767323

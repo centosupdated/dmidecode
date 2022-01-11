@@ -1,57 +1,16 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
-Version:        3.2
-Release:        10%{?dist}
+Version:        3.3
+Release:        1%{?dist}
 Epoch:          1
 License:        GPLv2+
 Source0:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
 URL:            http://www.nongnu.org/dmidecode/
 
-Patch0:         0001-dmidecode-Fix-Redfish-Hostname-print-length.patch
-Patch1:         0002-dmidecode-Don-t-use-memcpy-on-dev-mem-on-arm64.patch
-Patch2:         0003-dmidecode-Use-the-most-appropriate-unit-for-cache-si.patch
-Patch3:         0004-dmidecode-Use-dmi_cache_size_2-in-dmi_cache_size.patch
-Patch4:         0005-dmidecode-Add-Logical-non-volatile-device-to-the-mem.patch
-Patch5:         0001-dmidecode-Reformat-the-FILES-section-of-the-manual-p.patch
-Patch6:         0002-dmidecode-Document-how-the-UUID-fields-are-interpret.patch
-Patch7:         0003-Use-comments-to-separate-sections-in-manual-pages.patch
-Patch8:         0004-dmidecode-Add-missing-standard-include.patch
-Patch9:         0005-dmidecode-Only-scan-dev-mem-for-entry-point-on-x86.patch
-Patch10:        0006-Use-larger-units-for-memory-device-and-BIOS-size.patch
-Patch11:        0007-Fix-formatting-of-TPM-table-output.patch
-Patch12:        0008-dmidecode-Adding-bios-revision-to-s-option.patch
-Patch13:        0009-dmidecode-Adding-firmware-revision-support-to-s-opti.patch
-Patch14:        0010-dmidecode-Fix-System-Slot-Information-for-PCIe-SSD.patch
-Patch15:        0011-Typo.patch
-Patch16:        0001-dmidecode-Add-enumerated-values-from-SMBIOS-3.3.0.patch
-Patch17:        0002-dmidecode-Decode-system-slot-base-bus-width-and-peer.patch
-Patch18:        0001-dmidecode-Print-type-33-name-unconditionally.patch
-Patch19:        0002-dmidecode-Don-t-choke-on-invalid-processor-voltage.patch
-Patch20:        0003-dmidecode-Simplify-the-formatting-of-memory-error-st.patch
-Patch21:        0004-dmidecode-Fix-the-alignment-of-type-25-name.patch
-Patch22:        0005-dmidecode-Code-indentation-fixes.patch
-Patch23:        0006-dmidecode-Reduce-the-indentation-of-type-42-structur.patch
-Patch24:        0007-dmidecode-Move-type-42-warning-messages-to-stderr.patch
-Patch25:        0008-dmidecode-Refactor-ASCII-filtering-of-DMI-strings.patch
-Patch26:        0009-dmidecode-Add-helper-function-pr_comment.patch
-Patch27:        0010-dmidecode-Add-helper-function-pr_info.patch
-Patch28:        0011-dmidecode-Protect-dmidecode.h-against-double-inclusi.patch
-Patch29:        0012-dmidecode-Add-helper-function-pr_handle.patch
-Patch30:        0013-dmidecode-Add-helper-function-pr_handle_name.patch
-Patch31:        0014-dmidecode-Add-helper-function-pr_attr.patch
-Patch32:        0015-dmidecode-Add-helper-functions-pr_list_start-item-en.patch
-Patch33:        0016-dmidecode-Add-helper-function-pr_subattr.patch
-Patch34:        0017-dmidecode-Use-the-print-helpers-in-dump-mode-too.patch
-Patch35:        0018-dmidecode-Add-helper-function-for-separators.patch
-Patch36:        0019-dmidecode-Add-helper-function-for-structure-errors.patch
-Patch37:        0020-dmidecode-White-space-fixes.patch
-Patch38:        0021-dmidecode-Update-copyright-year.patch
-Patch39:        0022-dmidecode-Add-missing-build-dependencies-on-dmioutpu.patch
-Patch40:        0023-Allow-overriding-build-settings-from-the-environment.patch
-Patch41:        0001-dmidecode-Add-new-system-slot-types-from-SMBIOS-spec.patch
-Patch42:        0002-dmidecode-Skip-details-of-uninstalled-memory-modules.patch
-Patch43:        RHELonly-Missing-comma-in-the-dmi_slot_type.patch
-Patch44:        0024-dmidecode-Fix-crash-with-u-option.patch
+Patch0:        0001-dmidecode-Add-new-system-slot-types-from-SMBIOS-spec.patch
+Patch1:        0002-dmidecode-Add-new-processor-characteristics-bits-from-SMBIOS-s.patch
+Patch2:        0003-dmidecode-Missing-comma-in-the-dmi_slot_type.patch
+Patch3:        0004-dmidecode-Skip-details-of-uninstalled-memory-modules.patch
 
 BuildRequires:  gcc make
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -69,51 +28,10 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
-%patch0 -p1 -b .fix_Redfish_print
+%patch0 -p1
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
-%patch18 -p1
-%patch19 -p1
-%patch20 -p1
-%patch21 -p1
-%patch22 -p1
-%patch23 -p1
-%patch24 -p1
-%patch25 -p1
-%patch26 -p1
-%patch27 -p1
-%patch28 -p1
-%patch29 -p1
-%patch30 -p1
-%patch31 -p1
-%patch32 -p1
-%patch33 -p1
-%patch34 -p1
-%patch35 -p1
-%patch36 -p1
-%patch37 -p1
-%patch38 -p1
-%patch39 -p1
-%patch40 -p1
-%patch41 -p1
-%patch42 -p1
-%patch43 -p1
-%patch44 -p1
 
 %build
 make %{?_smp_mflags} CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
@@ -134,6 +52,10 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Tue Nov  9 2021 Coiby Xu <coxu@redhat.com> - 1:3.3-1
+- Rebase to upsteam 3.3
+- Resolves: rhbz#1998772
+
 * Fri Apr  9 2021 Coiby Xu <coxu@redhat.com> - 1:3.2-10
 - Fix crash with -u option
 - Resolves: rhbz#1885823

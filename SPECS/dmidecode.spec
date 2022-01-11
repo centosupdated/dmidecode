@@ -1,13 +1,19 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.3
-Release:        2%{?dist}
+Release:        6%{?dist}
 Epoch:          1
 License:        GPLv2+
 Source0:        https://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
 URL:            https://www.nongnu.org/dmidecode/
 BuildRequires:  gcc make
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
+
+Patch0:        0001-dmidecode-Add-new-system-slot-types-from-SMBIOS-spec.patch
+Patch1:        0002-dmidecode-Add-new-processor-characteristics-bits-from-SMBIOS-s.patch
+Patch2:        0003-dmidecode-Missing-comma-in-the-dmi_slot_type.patch
+Patch3:        0004-dmidecode-Skip-details-of-uninstalled-memory-modules.patch
+Patch4:        0005-dmidecode-Add-new-processor-upgrades-from-SMBIOS-spec-3.4.0.patch
 
 %description
 dmidecode reports information about x86 & ia64 hardware as described in the
@@ -22,6 +28,11 @@ I/O ports (e.g. serial, parallel, USB).
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 %build
 %make_build CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
@@ -41,6 +52,12 @@ I/O ports (e.g. serial, parallel, USB).
 %{_mandir}/man8/*
 
 %changelog
+* Mon Dec 06 2021 Coiby Xu <coxu@redhat.com> - 1:3.3-6
+- Resolves: rhbz#2024078
+
+* Thu Nov 04 2021 Coiby Xu <coxu@redhat.com> - 1:3.3-4
+- Resolves: rhbz#1996988
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1:3.3-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688

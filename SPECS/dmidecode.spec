@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.3
-Release:        6%{?dist}
+Release:        7%{?dist}
 Epoch:          1
 License:        GPLv2+
 Source0:        https://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
@@ -14,6 +14,7 @@ Patch1:        0002-dmidecode-Add-new-processor-characteristics-bits-from-SMBIOS
 Patch2:        0003-dmidecode-Missing-comma-in-the-dmi_slot_type.patch
 Patch3:        0004-dmidecode-Skip-details-of-uninstalled-memory-modules.patch
 Patch4:        0005-dmidecode-Add-new-processor-upgrades-from-SMBIOS-spec-3.4.0.patch
+Patch5:        0006-dmidedecode-Add-new-memory-device-types-from-SMBIOS-spec-3.4.0.patch
 
 %description
 dmidecode reports information about x86 & ia64 hardware as described in the
@@ -33,6 +34,7 @@ I/O ports (e.g. serial, parallel, USB).
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
 
 %build
 %make_build CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
@@ -52,6 +54,9 @@ I/O ports (e.g. serial, parallel, USB).
 %{_mandir}/man8/*
 
 %changelog
+* Wed Jan 05 2022 Coiby Xu <coxu@redhat.com> - 1:3.3-7
+- Resolves: rhbz#2029784
+
 * Mon Dec 06 2021 Coiby Xu <coxu@redhat.com> - 1:3.3-6
 - Resolves: rhbz#2024078
 

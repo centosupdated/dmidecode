@@ -1,7 +1,7 @@
 Summary:        Tool to analyse BIOS DMI data
 Name:           dmidecode
 Version:        3.3
-Release:        1%{?dist}
+Release:        4%{?dist}
 Epoch:          1
 License:        GPLv2+
 Source0:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.xz
@@ -11,6 +11,10 @@ Patch0:        0001-dmidecode-Add-new-system-slot-types-from-SMBIOS-spec.patch
 Patch1:        0002-dmidecode-Add-new-processor-characteristics-bits-from-SMBIOS-s.patch
 Patch2:        0003-dmidecode-Missing-comma-in-the-dmi_slot_type.patch
 Patch3:        0004-dmidecode-Skip-details-of-uninstalled-memory-modules.patch
+Patch4:        0005-dmidecode-Add-new-processor-upgrades-from-SMBIOS-spec-3.4.0.patch
+Patch5:        0006-dmidecode-Add-new-memory-device-types-from-SMBIOS-spec-3.4.0.patch
+Patch6:        0007-dmidecode-Fix-crash-with-u-option.patch
+
 
 BuildRequires:  gcc make
 ExclusiveArch:  %{ix86} x86_64 ia64 aarch64
@@ -27,11 +31,7 @@ slots (e.g. AGP, PCI, ISA) and memory module slots, and the list of
 I/O ports (e.g. serial, parallel, USB).
 
 %prep
-%setup -q
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
+%autosetup
 
 %build
 make %{?_smp_mflags} CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}"
@@ -52,6 +52,15 @@ make %{?_smp_mflags} DESTDIR=%{buildroot} prefix=%{_prefix} install-bin install-
 %{_mandir}/man8/*
 
 %changelog
+* Wed Jan 26 2022 Coiby Xu <coxu@redhat.com> - 1:3.3-4
+- Resolves: rhbz#2042224
+
+* Wed Jan 05 2022 Coiby Xu <coxu@redhat.com> - 1:3.3-3
+- Resolves: rhbz#2027665
+
+* Tue Nov 10 2021 Coiby Xu <coxu@redhat.com> - 1:3.3-2
+- Resolves: rhbz#1996651
+
 * Tue Nov  9 2021 Coiby Xu <coxu@redhat.com> - 1:3.3-1
 - Rebase to upsteam 3.3
 - Resolves: rhbz#1998772
